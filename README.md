@@ -4,6 +4,22 @@ Research code for **Persona-Conditioned Generation of Patient Self-Reports from 
 
 **[Paper (PDF)](https://aclanthology.org/2026.lrec-1.845.pdf)** · [ACL Anthology](https://aclanthology.org/2026.lrec-1.845/) · [Citation](#citation)
 
+## Locally generated dataset
+
+> [!IMPORTANT]
+> The research dataset contains **97,544 patient self-reports** from 62,961 patients. We submitted **97,536 reports** from 62,959 patients to PhysioNet for controlled access.
+>
+> For research collaborations or data access inquiries, contact **[ywu10@memphis.edu](mailto:ywu10@memphis.edu)**. Data sharing is subject to [PhysioNet's access requirements](https://physionet.org/content/mimiciv/2.2/).
+
+We generated one first-person report per admission from the corresponding MIMIC-IV discharge summary. We checked each report against its source for clinical errors and diagnoses learned only after arrival.
+
+| Stage | Model run locally | Hardware |
+| --- | --- | --- |
+| Generation | [Qwen3-235B-A22B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507-FP8) | 8 × NVIDIA H100 |
+| Quality screening | [Gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it) | 6 × NVIDIA H100 |
+
+Four rounds of generation used about **597 GPU-hours**. Including automated screening, rescoring, and calibration, the total was about **1,614 GPU-hours**. These figures include GPU time allocated to retries and incomplete runs.
+
 ## Overview
 
 This project studies how language models can transform clinical records into first-person, patient-style narratives while conditioning the wording on a patient persona. It combines EHR preprocessing, structured persona construction, report generation, and evaluation of clinical correctness, source faithfulness, persona consistency, and realism.
@@ -11,21 +27,6 @@ This project studies how language models can transform clinical records into fir
 The repository contains the project's preprocessing, GPT-based generation, GPT/Claude judging, pairwise comparison, and analysis scripts. The generated narratives are **synthetic reconstructions from EHRs**, not reports collected directly from patients. This is research software, not a clinical tool.
 
 **Code only:** no MIMIC records, patient-level generated text, identifiers, API credentials, model weights, or private results are distributed here. Access to the underlying data and permission to process them with any model provider must be obtained separately.
-
-## Locally generated dataset
-
-For each hospital admission, we generated a first-person patient self-report from the corresponding MIMIC-IV discharge summary. Both generation and quality screening ran locally.
-
-| Dataset | Patient self-reports | Patients |
-| --- | ---: | ---: |
-| Research dataset | 97,544 | 62,961 |
-| Proposed release submitted to PhysioNet for controlled access | 97,536 | 62,959 |
-
-We used [Qwen3-235B-A22B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507-FP8) on eight NVIDIA H100 GPUs to generate the reports. We then used [Gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it) on six H100 GPUs to check each report against its source for clinical errors and diagnoses learned only after arrival.
-
-Four rounds of generation used about **597 GPU-hours**. Including automated screening, rescoring, and calibration, the total was about **1,614 GPU-hours**. These figures include GPU time allocated to retries and incomplete runs.
-
-For research collaborations or data access inquiries, contact [ywu10@memphis.edu](mailto:ywu10@memphis.edu). Data sharing is subject to [PhysioNet's access requirements](https://physionet.org/content/mimiciv/2.2/).
 
 ## Repository layout
 
