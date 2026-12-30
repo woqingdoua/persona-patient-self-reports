@@ -12,6 +12,21 @@ The repository contains the project's preprocessing, GPT-based generation, GPT/C
 
 **Code only:** no MIMIC records, patient-level generated text, identifiers, API credentials, model weights, or private results are distributed here. Access to the underlying data and permission to process them with any model provider must be obtained separately.
 
+## Locally generated dataset
+
+For each hospital admission, we generated a first-person patient self-report from the corresponding MIMIC-IV discharge summary. Both generation and quality screening ran locally.
+
+| Dataset | Patient self-reports | Patients |
+| --- | ---: | ---: |
+| Research dataset | 97,544 | 62,961 |
+| Proposed release submitted to PhysioNet for controlled access | 97,536 | 62,959 |
+
+We used [Qwen3-235B-A22B-Instruct-2507-FP8](https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507-FP8) on eight NVIDIA H100 GPUs to generate the reports. We then used [Gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it) on six H100 GPUs to check each report against its source for clinical errors and diagnoses learned only after arrival.
+
+Four rounds of generation used about **597 GPU-hours**. Including automated screening, rescoring, and calibration, the total was about **1,614 GPU-hours**. These figures include GPU time allocated to retries and incomplete runs.
+
+For research collaborations or data access inquiries, contact [ywu10@memphis.edu](mailto:ywu10@memphis.edu). Data sharing is subject to [PhysioNet's access requirements](https://physionet.org/content/mimiciv/2.2/).
+
 ## Repository layout
 
 ```text
